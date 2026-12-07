@@ -53,7 +53,7 @@ class TransportDriverVehicleController extends Controller
 
         //if variance in weight
 
-        $is_weighbridge_variance = !(($request->weighbridge_upload_weight == $request->weighbridge_offload_weight));
+        $is_weighbridge_variance = TransportDriverVehicle::isWeighbridgeVariance($request->weighbridge_upload_weight, $request->weighbridge_offload_weight);
 
         //Stamps if changed
         $date_cancelled = $request->is_cancelled  ? $cur_date : null;
@@ -163,7 +163,7 @@ class TransportDriverVehicleController extends Controller
 
         //if variance in weight
 
-        $is_weighbridge_variance = !(($request->weighbridge_upload_weight == $request->weighbridge_offload_weight));
+        $is_weighbridge_variance = TransportDriverVehicle::isWeighbridgeVariance($request->weighbridge_upload_weight, $request->weighbridge_offload_weight);
         // Use user-provided date if submitted, otherwise preserve existing — never auto-stamp today's date
         $date_cancelled    = $request->is_cancelled && (!($transportDriverVehicle->is_cancelled)) ? $cur_date : $transportDriverVehicle->date_cancelled;
         $date_loaded       = $request->date_loaded    ?: $transportDriverVehicle->date_loaded;
@@ -234,7 +234,7 @@ class TransportDriverVehicleController extends Controller
 
         //if variance in weight
 
-        $is_weighbridge_variance = !(($request->weighbridge_upload_weight == $request->weighbridge_offload_weight));
+        $is_weighbridge_variance = TransportDriverVehicle::isWeighbridgeVariance($request->weighbridge_upload_weight, $request->weighbridge_offload_weight);
 
         $is_updated = $transportDriverVehicle->update(
             [
@@ -283,7 +283,7 @@ class TransportDriverVehicleController extends Controller
 
         //if variance in weight
 
-        $is_weighbridge_variance = !(($transportDriverVehicle->weighbridge_upload_weight == $transportDriverVehicle->weighbridge_offload_weight));
+        $is_weighbridge_variance = TransportDriverVehicle::isWeighbridgeVariance($transportDriverVehicle->weighbridge_upload_weight, $transportDriverVehicle->weighbridge_offload_weight);
 
         // Use user-provided date if submitted, otherwise preserve existing — never auto-stamp today's date
         $date_cancelled    = $request->is_cancelled && (!($transportDriverVehicle->is_cancelled)) ? $cur_date : $transportDriverVehicle->date_cancelled;

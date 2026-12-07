@@ -11,6 +11,19 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class TransportDriverVehicle extends Model
 {
+    /**
+     * Weighbridges never agree exactly; SilverGro allows 200 kg either way before
+     * a load needs a commercial adjustment (Allan, 3 Dec 2026). Weights are held
+     * in tons, so the tolerance is 0.2. Only a difference strictly above it is a
+     * variance - any non-zero difference used to raise the alert.
+     */
+    public const WEIGHBRIDGE_TOLERANCE_TONS = 0.2;
+
+    public static function isWeighbridgeVariance($uploadWeight, $offloadWeight): bool
+    {
+        return round(abs((float) $uploadWeight - (float) $offloadWeight), 3) > self::WEIGHBRIDGE_TOLERANCE_TONS;
+    }
+
     use HasFactory;
 
     use SoftDeletes;
