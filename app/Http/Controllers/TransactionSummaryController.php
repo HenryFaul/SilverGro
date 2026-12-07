@@ -662,7 +662,7 @@ class TransactionSummaryController extends Controller
 
         //if variance in weight
 
-        $is_weighbridge_variance = !(($request->weighbridge_upload_weight == $request->weighbridge_offload_weight));
+        $is_weighbridge_variance = TransportDriverVehicle::isWeighbridgeVariance($request->weighbridge_upload_weight, $request->weighbridge_offload_weight);
         //Stamps if changed
         $date_cancelled = $request->is_cancelled && (!($transportDriverVehicle->is_cancelled)) ? $cur_date : $transportDriverVehicle->date_cancelled;
         // Use user-provided date if submitted, otherwise preserve existing — never auto-stamp today's date
